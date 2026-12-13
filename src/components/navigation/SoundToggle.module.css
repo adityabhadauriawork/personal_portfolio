@@ -25,9 +25,11 @@
 }
 
 .soundButton:hover {
-  background: rgba(56, 32, 92, 0.9);
-  border-color: #C084FC;
-  color: #FFFFFF;
+  background: var(--btn-secondary-hover-bg);
+  border-color: var(--btn-secondary-hover-border);
+  color: var(--btn-secondary-hover-text);
+  box-shadow: var(--btn-secondary-hover-glow);
+  transform: translateY(-1px);
 }
 
 .soundButton.active {
@@ -44,9 +46,11 @@
 }
 
 .soundButton.darkTheme:hover {
-  background: rgba(255, 255, 255, 0.94);
-  border-color: #7B2CBF;
-  color: #1E0B36;
+  background: var(--btn-secondary-hover-bg);
+  border-color: var(--btn-secondary-hover-border);
+  color: var(--btn-secondary-hover-text);
+  box-shadow: var(--btn-secondary-hover-glow);
+  transform: translateY(-1px);
 }
 
 .soundButton.darkTheme.active {

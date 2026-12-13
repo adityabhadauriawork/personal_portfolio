@@ -275,9 +275,11 @@
 }
 
 .copyInlineBtn:hover {
-  background: var(--accent-purple);
+  background: var(--btn-primary-hover-bg);
   color: #FFFFFF;
-  border-color: var(--accent-purple);
+  border-color: transparent;
+  box-shadow: var(--btn-primary-hover-glow);
+  transform: translateY(-1px);
 }
 
 /* Return to top row */
@@ -307,11 +309,11 @@
 }
 
 .scrollTopBtn:hover {
-  background: var(--surface-card-elevated);
-  border-color: var(--border-strong);
-  color: var(--color-purple-electric);
+  background: var(--btn-secondary-hover-bg);
+  border-color: var(--btn-secondary-hover-border);
+  color: var(--btn-secondary-hover-text);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--btn-secondary-hover-glow);
 }
 
 /* Thank-you Footer Beneath Composition */

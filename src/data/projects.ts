@@ -20,8 +20,93 @@ export interface Project {
 
 export const projectsData: Project[] = [
   {
-    id: 'automind-enterprise',
+    id: 'linkforge',
     number: '01',
+    title: 'LinkForge',
+    category: 'Distributed Services & Web Platforms',
+    tag: 'Full-Stack / MERN',
+    headline: 'High-Concurrency URL Shortening & Real-Time Click Telemetry Engine',
+    shortDescription:
+      'Full-stack URL-shortening and analytics platform involving authentication, rate limiting, scalable database design, multi-tier caching, and real-time click analytics.',
+    problem:
+      'High-traffic redirect endpoints face massive read spikes that degrade underlying database performance if requests are not aggressively cached and validated.',
+    contribution:
+      'Built a full-stack platform featuring collision-free 62-base hash generation, dual-tier in-memory and Redis caching, geo-location enrichment, and click attribution analytics.',
+    approach:
+      'Engineered an asynchronous analytics logging pipeline that decouples HTTP 301/302 redirection from analytical database persistence, ensuring minimal redirection latency.',
+    keyDecisions: [
+      'Implemented sliding-window rate limiting via Redis to prevent brute-force generation and denial-of-service attempts.',
+      'Designed an asynchronous event buffer for click event telemetry decoupled from redirection response.',
+      'Created interactive SVG and chart dashboards displaying device breakdown, referrers, and geographic distribution.',
+    ],
+    technologies: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Redis', 'Prisma', 'Chart.js', 'JWT'],
+    outcomes: [
+      'High-throughput redirect pipeline with dual-tier caching (in-memory RAM + Redis) and sliding-window rate limiting.',
+      'Multi-tenant authentication with secure API key provisioning for developers.',
+      'Real-time interactive dashboard visualizing traffic sources and temporal trends.',
+    ],
+    githubUrl: 'https://github.com/adityabhadauriawork',
+    accentColor: '#552080',
+  },
+  {
+    id: 'causallens',
+    number: '02',
+    title: 'CausalLens',
+    category: 'AI Research & Distributed Systems',
+    tag: 'Multimodal RCA / Graph Ranking',
+    headline: 'CausalLens: Multimodal Root-Cause Analysis for Distributed Systems',
+    shortDescription:
+      'Multimodal root-cause analysis combining metrics, logs, distributed traces and service graphs to investigate infrastructure incidents.',
+    problem:
+      'Investigating incidents in distributed systems is difficult when operational signals are fragmented across time-series metrics, unstructured logs, distributed traces, and evolving service dependencies.',
+    contribution:
+      'Built a multimodal root-cause pipeline aligning time-series metrics, logs, distributed traces, and service-dependency graphs within incident windows.',
+    approach:
+      'Combined temporal anomaly signals, Hugging Face semantic log embeddings, FAISS similarity search, and graph-aware ranking to identify likely fault origins and retrieve supporting evidence.',
+    keyDecisions: [
+      'Aligned heterogeneous telemetry modalities — metrics, logs, traces, and service graphs — inside unified incident windows.',
+      'Integrated Hugging Face semantic log embeddings with FAISS similarity search to retrieve relevant fault evidence alongside temporal anomaly signals.',
+      'Applied graph-aware ranking over NetworkX service-dependency topologies to localize likely upstream fault origins.',
+    ],
+    technologies: ['PyTorch', 'Hugging Face', 'FAISS', 'NetworkX'],
+    outcomes: [
+      'Compared metrics-only, logs-only, and traces-only baselines against multimodal fusion using Top-k hit rate, localization F1, and robustness.',
+      'Conducted modality ablations to systematically assess behaviour under telemetry dropout.',
+      'Unified evidence retrieval and fault-origin ranking within a structured incident-analysis pipeline.',
+    ],
+    accentColor: '#7C3AED',
+  },
+  {
+    id: 'aegisagent',
+    number: '03',
+    title: 'AegisAgent',
+    category: 'LLM Reliability & Safety Evaluation',
+    tag: 'LLM Agents / RAG Evaluation',
+    headline: 'AegisAgent: Reliability and Safety Evaluation for Enterprise LLM Agents',
+    shortDescription:
+      'An evaluation framework for enterprise LLM agents, focusing on tool reliability, grounded retrieval, safety and recovery under failure.',
+    problem:
+      'Enterprise LLM agents operating across multi-step tool workflows can fail silently or behave unsafely under API faults, prompt injection, ungrounded retrieval, and access-control boundaries.',
+    contribution:
+      'Built sandboxed LLM agent workflows combining compact Hugging Face transformer models, Groq-hosted GPT-OSS and Llama models, and function-calling tools for multi-step tasks over controlled data and services.',
+    approach:
+      'Implemented RAG retrieval with LlamaIndex and LangChain over Chroma, pgvector, and Pinecone vector stores to ground agent answers, alongside policy gating, state validation, and bounded retries.',
+    keyDecisions: [
+      'Combined compact Hugging Face transformer models with Groq-hosted GPT-OSS and Llama models inside sandboxed function-calling workflows.',
+      'Grounded responses using LlamaIndex and LangChain retrieval pipelines over Chroma, pgvector, and Pinecone vector stores.',
+      'Implemented policy gating, state validation, and bounded retries to control failure recovery and enforce access constraints.',
+    ],
+    technologies: ['Python', 'LlamaIndex', 'Groq', 'FastAPI', 'Docker'],
+    outcomes: [
+      'Evaluated tool selection, task completion, retries, token usage, and p50/p95 latency across controlled multi-step workflows.',
+      'Tested agent recovery under simulated API faults, prompt injection, and access-control constraints.',
+      'Compared baseline, retrieval, and policy-aware variants through fault injection and component ablations.',
+    ],
+    accentColor: '#9333EA',
+  },
+  {
+    id: 'automind-enterprise',
+    number: '04',
     title: 'AutoMind Enterprise',
     category: 'Autonomous Systems & Analytics',
     tag: 'AI / Business Intelligence',
@@ -51,7 +136,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 'react-x',
-    number: '02',
+    number: '05',
     title: 'REACT-X',
     category: 'Industrial Systems & Disaster Mitigation',
     tag: 'Emergency Response / Geospatial ML',
@@ -80,7 +165,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 'opsforge',
-    number: '03',
+    number: '06',
     title: 'OpsForge',
     category: 'Cloud-Native Infrastructure & Reliability',
     tag: 'Distributed Orchestration / Systems',
@@ -106,63 +191,5 @@ export const projectsData: Project[] = [
     ],
     githubUrl: 'https://github.com/adityabhadauriawork',
     accentColor: '#A98AE8',
-  },
-  {
-    id: 'linkforge',
-    number: '04',
-    title: 'LinkForge',
-    category: 'Distributed Services & Web Platforms',
-    tag: 'Full-Stack / Microservices',
-    headline: 'High-Concurrency URL Shortening & Real-Time Click Telemetry Engine',
-    shortDescription:
-      'Full-stack URL-shortening and analytics platform involving authentication, rate limiting, scalable database design, multi-tier caching, and real-time click analytics.',
-    problem:
-      'High-traffic redirect endpoints face massive read spikes that degrade underlying database performance if requests are not aggressively cached and validated.',
-    contribution:
-      'Built a full-stack platform featuring collision-free 62-base hash generation, dual-tier in-memory and Redis caching, geo-location enrichment, and click attribution analytics.',
-    approach:
-      'Engineered an asynchronous analytics logging pipeline that decouples HTTP 301/302 redirection from analytical database persistence, ensuring minimal redirection latency.',
-    keyDecisions: [
-      'Implemented sliding-window rate limiting via Redis to prevent brute-force generation and denial-of-service attempts.',
-      'Designed an asynchronous event buffer for click event telemetry decoupled from redirection response.',
-      'Created interactive SVG and chart dashboards displaying device breakdown, referrers, and geographic distribution.',
-    ],
-    technologies: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Redis', 'Prisma', 'Chart.js', 'JWT'],
-    outcomes: [
-      'High-throughput redirect pipeline with dual-tier caching (in-memory RAM + Redis) and sliding-window rate limiting.',
-      'Multi-tenant authentication with secure API key provisioning for developers.',
-      'Real-time interactive dashboard visualizing traffic sources and temporal trends.',
-    ],
-    githubUrl: 'https://github.com/adityabhadauriawork',
-    accentColor: '#552080',
-  },
-  {
-    id: 'workforce-analytics',
-    number: '05',
-    title: 'Workforce Analytics & Job Market Intelligence',
-    category: 'Data Engineering & Econometrics',
-    tag: 'Data Engineering / Market Analytics',
-    headline: 'Data Intelligence Pipeline for Tech Skill Demand & Compensation Trends',
-    shortDescription:
-      'Data engineering and analytics project exploring tech job-market trends, compensation benchmarks, skill co-occurrence, and workforce intelligence.',
-    problem:
-      'Engineers and recruiters operate in an opaque job market with inconsistent compensation disclosures and rapidly shifting technological skill requirements.',
-    contribution:
-      'Developed an automated data collection and transformation pipeline normalizing job postings to uncover latent compensation determinants and emerging skills.',
-    approach:
-      'Implemented robust web scraping with polite rate-limiting, natural language processing for skill entity extraction, and multivariate regression modeling on salary variables.',
-    keyDecisions: [
-      'Constructed a domain-specific dictionary and regex extractor for programming languages, frameworks, and cloud tools.',
-      'Normalized compensation across currencies and equity structures into standardized annual figures.',
-      'Built interactive filtering matrix allowing multi-dimensional cross-referencing of roles and tech stacks.',
-    ],
-    technologies: ['Python', 'Pandas', 'NumPy', 'Scikit-Learn', 'Seaborn', 'Matplotlib', 'Streamlit'],
-    outcomes: [
-      'Automated scraping and schema normalization pipeline handling variable job board structures.',
-      'Identified high-value skill combinations in AI/ML and distributed cloud infrastructure.',
-      'Interactive exploratory application enabling granular salary benchmarking.',
-    ],
-    githubUrl: 'https://github.com/adityabhadauriawork',
-    accentColor: '#7C3AED',
   },
 ];

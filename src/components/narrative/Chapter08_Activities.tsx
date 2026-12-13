@@ -1,10 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { activitiesData } from '../../data/activities';
 import { RevealText } from '../effects/RevealText';
 import { RevealBlock } from '../effects/RevealBlock';
 import styles from './Chapter08_Activities.module.css';
 
 export const Chapter08Activities: React.FC = () => {
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  const toggleExpand = (id: string) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
     <section id="activities" className={styles.section} aria-label="Activities and Technical Initiatives">
       <div className={styles.container}>
@@ -19,60 +26,83 @@ export const Chapter08Activities: React.FC = () => {
             Competitive sprints, engineering labs, and continuous practice.
           </RevealText>
           <p className={styles.subheadline}>
-            Authentic technical engagements outside standard curriculum — including disciplined algorithmic problem solving, national hackathon prototyping sprints, and applied AI exploration.
+            Ongoing technical practice across algorithmic problem solving, hackathon prototyping, applied AI exploration, and science exhibitions.
           </p>
         </div>
 
-        {/* Text-Led Architectural Activities Matrix */}
+        {/* Compact 2-Column Activity Cards */}
         <div className={styles.activitiesGrid}>
-          {activitiesData.map((activity, idx) => (
-            <RevealBlock key={activity.id} delayMs={idx * 90}>
-              <article className={styles.activityCard} aria-labelledby={`activity-title-${activity.id}`}>
-                {/* Top Row: Category Tag & Metric Badge */}
-                <div className={styles.cardTopRow}>
-                  <div className={styles.categoryTag}>
-                    <span className={styles.categoryDot} />
-                    <span>{activity.category}</span>
+          {activitiesData.map((activity, idx) => {
+            const isExpanded = Boolean(expandedIds[activity.id]);
+
+            return (
+              <RevealBlock key={activity.id} delayMs={(idx % 2) * 70} className={styles.gridItem}>
+                <article className={styles.activityCard} aria-labelledby={`activity-title-${activity.id}`}>
+                  {/* Top Row: Category Pill & Compact Metric */}
+                  <div className={styles.cardTopRow}>
+                    <div className={styles.categoryTag}>
+                      <span className={styles.categoryDot} aria-hidden="true" />
+                      <span>{activity.category}</span>
+                    </div>
+
+                    {activity.metric && (
+                      <div className={styles.metricBadge}>
+                        <span className={styles.metricVal}>{activity.metric}</span>
+                        {activity.metricLabel && (
+                          <span className={styles.metricLbl}>{activity.metricLabel}</span>
+                        )}
+                      </div>
+                    )}
                   </div>
 
-                  {activity.metric && (
-                    <div className={styles.metricBadge}>
-                      <span className={styles.metricVal}>{activity.metric}</span>
-                      {activity.metricLabel && <span className={styles.metricLbl}>{activity.metricLabel}</span>}
-                    </div>
+                  {/* Title & Context */}
+                  <h3 id={`activity-title-${activity.id}`} className={styles.activityTitle}>
+                    {activity.title}
+                  </h3>
+                  <div className={styles.activityContext}>
+                    {activity.timeframe} · {activity.roleOrContext}
+                  </div>
+
+                  {/* Crisp Summary */}
+                  <p className={styles.activitySummary}>{activity.summary}</p>
+
+                  {/* Expandable Highlights (keeps full detail accessible without clutter) */}
+                  {isExpanded && (
+                    <ul className={styles.highlightsList}>
+                      {activity.highlights.map((highlight, hIdx) => (
+                        <li key={hIdx} className={styles.highlightItem}>
+                          <span className={styles.highlightBullet} aria-hidden="true" />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
                   )}
-                </div>
 
-                {/* Title & Context */}
-                <h3 id={`activity-title-${activity.id}`} className={styles.activityTitle}>
-                  {activity.title}
-                </h3>
-                <div className={styles.activityContext}>{activity.timeframe} · {activity.roleOrContext}</div>
+                  {/* Footer: Compact Tags + Expand Toggle */}
+                  <div className={styles.cardFooter}>
+                    <div className={styles.tagsRow}>
+                      {activity.tags.slice(0, 4).map((tag) => (
+                        <span key={tag} className={styles.tagPill}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
 
-                {/* Summary */}
-                <p className={styles.activitySummary}>{activity.summary}</p>
-
-                {/* Highlights */}
-                <ul className={styles.highlightsList}>
-                  {activity.highlights.map((highlight, hIdx) => (
-                    <li key={hIdx} className={styles.highlightItem}>
-                      <span className={styles.highlightBullet} aria-hidden="true" />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Tags */}
-                <div className={styles.tagsRow}>
-                  {activity.tags.map((tag) => (
-                    <span key={tag} className={styles.tagPill}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            </RevealBlock>
-          ))}
+                    <button
+                      type="button"
+                      className={styles.detailsToggleBtn}
+                      onClick={() => toggleExpand(activity.id)}
+                      aria-expanded={isExpanded}
+                      data-cursor="pointer"
+                    >
+                      <span>{isExpanded ? 'Hide details' : 'Key highlights'}</span>
+                      {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                    </button>
+                  </div>
+                </article>
+              </RevealBlock>
+            );
+          })}
         </div>
       </div>
     </section>

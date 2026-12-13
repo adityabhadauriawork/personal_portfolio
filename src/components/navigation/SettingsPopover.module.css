@@ -128,7 +128,8 @@
 }
 
 .segmentedOption:hover {
-  color: var(--text-plum-dark);
+  background: var(--btn-secondary-hover-bg);
+  color: var(--btn-secondary-hover-text);
 }
 
 .segmentedOption.active {

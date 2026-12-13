@@ -153,7 +153,7 @@
 .submitButton {
   padding: 0.85rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #552080, #8E65E2);
+  background: var(--btn-primary-bg);
   color: #FFFFFF;
   font-family: var(--font-sans);
   font-size: 0.9rem;
@@ -162,14 +162,19 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  box-shadow: 0 6px 20px rgba(85, 32, 128, 0.25);
-  transition: all 0.25s ease;
   margin-top: 0.5rem;
+  box-shadow: var(--btn-primary-shadow);
+  transition: transform 0.22s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .submitButton:hover {
-  transform: translateY(-1.5px);
-  box-shadow: 0 8px 25px rgba(150, 59, 250, 0.35);
+  background: var(--btn-primary-hover-bg);
+  box-shadow: var(--btn-primary-hover-glow);
+  transform: translateY(-2px);
+}
+
+.submitButton:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .successMessage {

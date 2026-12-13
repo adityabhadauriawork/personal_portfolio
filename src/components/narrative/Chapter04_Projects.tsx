@@ -13,77 +13,142 @@ import { RevealBlock } from '../effects/RevealBlock';
 import styles from './Chapter04_Projects.module.css';
 
 // =============================================================================
-// Distinct Project-Specific Visual Previews (No Repetitive Dark Boxes)
+// Compact, Consistent 16:9 Project Visual Covers
 // =============================================================================
 
-/** AutoMind Enterprise: Dashboard & Forecasting Chart Preview */
+/** LinkForge (MERN Stack): Telemetry & Redirect Engine Preview */
+const LinkForgePreview: React.FC = () => (
+  <div className={styles.previewTelemetry}>
+    <div className={styles.previewHeaderRow}>
+      <span className={styles.previewBadge}>MERN Stack Engine</span>
+      <span className={styles.previewMeta}>/lnk/v9x4p → Redirect</span>
+    </div>
+    <div className={styles.telemetryStats}>
+      <div className={styles.statCol}>
+        <span className={styles.statNum}>&lt; 4ms</span>
+        <span className={styles.statLabel}>Cache</span>
+      </div>
+      <div className={styles.statCol}>
+        <span className={styles.statNum}>62-Base</span>
+        <span className={styles.statLabel}>Hash</span>
+      </div>
+      <div className={styles.statCol}>
+        <span className={styles.statNum}>Redis</span>
+        <span className={styles.statLabel}>Rate Limit</span>
+      </div>
+    </div>
+    <div className={styles.previewFooterRow}>
+      <span>Async Event Buffer · Dual-Tier Caching &amp; Analytics</span>
+    </div>
+  </div>
+);
+
+/** CausalLens: Restrained Typographic Multimodal RCA Cover */
+const CausalLensPreview: React.FC = () => (
+  <div className={styles.typographicCover}>
+    <div className={styles.previewHeaderRow}>
+      <span className={styles.previewBadge}>Multimodal RCA</span>
+      <span className={styles.previewMeta}>Incident Window Alignment</span>
+    </div>
+    <div className={styles.typoCenter}>
+      <span className={styles.typoDisplay}>CausalLens</span>
+      <div className={styles.modalityRow}>
+        <span className={styles.modalityChip}>Metrics</span>
+        <span className={styles.modalityChip}>Logs</span>
+        <span className={styles.modalityChip}>Traces</span>
+        <span className={styles.modalityChip}>Service Graph</span>
+      </div>
+    </div>
+    <div className={styles.previewFooterRow}>
+      <span>PyTorch · Hugging Face · FAISS · NetworkX</span>
+    </div>
+  </div>
+);
+
+/** AegisAgent: Restrained Typographic LLM Agent Evaluation Cover */
+const AegisAgentPreview: React.FC = () => (
+  <div className={styles.typographicCover}>
+    <div className={styles.previewHeaderRow}>
+      <span className={styles.previewBadge}>Agent Evaluation</span>
+      <span className={styles.previewMeta}>Reliability &amp; Safety</span>
+    </div>
+    <div className={styles.typoCenter}>
+      <span className={styles.typoDisplay}>AegisAgent</span>
+      <div className={styles.modalityRow}>
+        <span className={styles.modalityChip}>Tool Calling</span>
+        <span className={styles.modalityChip}>RAG Grounding</span>
+        <span className={styles.modalityChip}>Policy Gating</span>
+      </div>
+    </div>
+    <div className={styles.previewFooterRow}>
+      <span>LlamaIndex · Groq · FastAPI · Docker</span>
+    </div>
+  </div>
+);
+
+/** AutoMind Enterprise: Compact Dashboard & Forecasting Preview */
 const AutoMindPreview: React.FC = () => (
   <div className={styles.previewDashboard}>
-    <div className={styles.dashHeader}>
-      <span className={styles.dashPill}>Live Platform</span>
-      <span className={styles.dashMeta}>automind-enterprise.streamlit.app</span>
+    <div className={styles.previewHeaderRow}>
+      <span className={styles.previewBadge}>Live Platform</span>
+      <span className={styles.previewMeta}>automind-enterprise.streamlit.app</span>
     </div>
     <div className={styles.dashChart}>
       <div className={styles.chartBars}>
-        <div className={styles.barItem} style={{ height: '45%' }}><span className={styles.barVal}>Q1</span></div>
-        <div className={styles.barItem} style={{ height: '65%' }}><span className={styles.barVal}>Q2</span></div>
-        <div className={styles.barItem} style={{ height: '85%' }}><span className={styles.barVal}>Q3</span></div>
-        <div className={`${styles.barItem} ${styles.barActive}`} style={{ height: '95%' }}><span className={styles.barVal}>Q4*</span></div>
+        <div className={styles.barItem} style={{ height: '42%' }}><span className={styles.barVal}>Q1</span></div>
+        <div className={styles.barItem} style={{ height: '62%' }}><span className={styles.barVal}>Q2</span></div>
+        <div className={styles.barItem} style={{ height: '82%' }}><span className={styles.barVal}>Q3</span></div>
+        <div className={`${styles.barItem} ${styles.barActive}`} style={{ height: '94%' }}><span className={styles.barVal}>Q4*</span></div>
       </div>
-      <div className={styles.forecastLine} />
     </div>
-    <div className={styles.dashFooter}>
-      <span className={styles.dashPrompt}>Copilot Query: "Forecast revenue trajectory with seasonal weight"</span>
-      <span className={styles.dashBadge}>Pydantic Grounded</span>
+    <div className={styles.previewFooterRow}>
+      <span>Forecasting Pipelines · Grounded LLM Copilot</span>
     </div>
   </div>
 );
 
-/** REACT-X: Geospatial Hazard Map & Route Preview */
+/** REACT-X: Compact Geospatial Hazard Map & Route Preview */
 const ReactXPreview: React.FC = () => (
   <div className={styles.previewGeospatial}>
-    <div className={styles.geoHeader}>
-      <div className={styles.geoStatus}>
-        <ShieldAlert size={13} className={styles.hazardIcon} />
-        <span>Thermal Hazard Evaluation Grid</span>
-      </div>
-      <span className={styles.geoCoord}>26.4499° N, 80.3319° E</span>
+    <div className={styles.previewHeaderRow}>
+      <span className={styles.geoStatus}>
+        <ShieldAlert size={12} />
+        <span>Thermal Hazard Grid</span>
+      </span>
+      <span className={styles.previewMeta}>26.45° N, 80.33° E</span>
     </div>
     <div className={styles.geoMapArea}>
-      <div className={styles.gridOverlay} />
-      {/* Hazard Zone */}
       <div className={styles.hazardZone}>
-        <span className={styles.hazardLabel}>Thermal Gradient Zone</span>
+        <span className={styles.hazardLabel}>Thermal Zone</span>
       </div>
-      {/* Evacuation Route */}
-      <svg className={styles.routeSvg} viewBox="0 0 260 110">
+      <svg className={styles.routeSvg} viewBox="0 0 260 90">
         <path
-          d="M 20 90 Q 70 30, 140 70 T 240 25"
+          d="M 20 74 Q 75 22, 140 56 T 240 20"
           fill="none"
           stroke="#10B981"
-          strokeWidth="3"
+          strokeWidth="2.5"
           strokeDasharray="5 3"
         />
-        <circle cx="20" cy="90" r="5" fill="#3B82F6" />
-        <circle cx="240" cy="25" r="5" fill="#10B981" />
+        <circle cx="20" cy="74" r="4" fill="#3B82F6" />
+        <circle cx="240" cy="20" r="4" fill="#10B981" />
       </svg>
       <div className={styles.safeBeacon}>
-        <NavigationIcon size={12} />
-        <span>Optimal Traversal Path</span>
+        <NavigationIcon size={11} />
+        <span>Safe Route</span>
       </div>
     </div>
-    <div className={styles.geoFooter}>
-      <span>A* Pathfinding · Dynamic Obstacle Penalty Matrix</span>
+    <div className={styles.previewFooterRow}>
+      <span>A* Pathfinding · Dynamic Hazard Buffer Matrix</span>
     </div>
   </div>
 );
 
-/** OpsForge: Workflow DAG & State Transitions Preview */
+/** OpsForge: Compact Workflow DAG Preview */
 const OpsForgePreview: React.FC = () => (
   <div className={styles.previewWorkflow}>
-    <div className={styles.wfHeader}>
-      <span className={styles.wfTitle}>Durable Task DAG Pipeline</span>
-      <span className={styles.wfStatus}>Status: Running (Worker 03)</span>
+    <div className={styles.previewHeaderRow}>
+      <span className={styles.previewBadge}>Durable DAG</span>
+      <span className={styles.previewMeta}>Event-Driven Queue</span>
     </div>
     <div className={styles.wfPipeline}>
       <div className={`${styles.wfNode} ${styles.wfDone}`}>
@@ -93,12 +158,12 @@ const OpsForgePreview: React.FC = () => (
       <span className={styles.wfArrow}>→</span>
       <div className={`${styles.wfNode} ${styles.wfDone}`}>
         <span className={styles.wfStep}>02</span>
-        <span className={styles.wfLabel}>Idempotency</span>
+        <span className={styles.wfLabel}>Verify</span>
       </div>
       <span className={styles.wfArrow}>→</span>
       <div className={`${styles.wfNode} ${styles.wfActive}`}>
         <span className={styles.wfStep}>03</span>
-        <span className={styles.wfLabel}>Execute</span>
+        <span className={styles.wfLabel}>Run</span>
       </div>
       <span className={styles.wfArrow}>→</span>
       <div className={styles.wfNode}>
@@ -106,64 +171,8 @@ const OpsForgePreview: React.FC = () => (
         <span className={styles.wfLabel}>Outbox</span>
       </div>
     </div>
-    <div className={styles.wfFooter}>
-      <span>Fault Recovery: Exponential Backoff with Jitter · Redis Queue</span>
-    </div>
-  </div>
-);
-
-/** LinkForge (MERN Stack): Telemetry & Redirect Engine Preview */
-const LinkForgePreview: React.FC = () => (
-  <div className={styles.previewTelemetry}>
-    <div className={styles.telemetryHeader}>
-      <div className={styles.telemetryBadge}>MERN Stack Engine</div>
-      <span className={styles.telemetryUrl}>/lnk/v9x4p → Destination</span>
-    </div>
-    <div className={styles.telemetryStats}>
-      <div className={styles.statCol}>
-        <span className={styles.statNum}>&lt; 4ms</span>
-        <span className={styles.statLabel}>Cache Latency</span>
-      </div>
-      <div className={styles.statCol}>
-        <span className={styles.statNum}>62-Base</span>
-        <span className={styles.statLabel}>Key Hash</span>
-      </div>
-      <div className={styles.statCol}>
-        <span className={styles.statNum}>99.9%</span>
-        <span className={styles.statLabel}>Cache Hit Ratio</span>
-      </div>
-    </div>
-    <div className={styles.telemetryFooter}>
-      <span>Async Event Buffer · Dual-Tier Redis & MongoDB</span>
-    </div>
-  </div>
-);
-
-/** Workforce Analytics: Skill Demand & Salary Trend Preview */
-const WorkforcePreview: React.FC = () => (
-  <div className={styles.previewMarket}>
-    <div className={styles.marketHeader}>
-      <span className={styles.marketTitle}>Job Market Skill Co-occurrence</span>
-      <span className={styles.marketTag}>ETL Pipeline & EDA</span>
-    </div>
-    <div className={styles.skillsDistribution}>
-      <div className={styles.marketSkillBar}>
-        <div className={styles.skillBarHeader}>
-          <span>AI / Machine Learning + Distributed Systems</span>
-          <span>94th %ile</span>
-        </div>
-        <div className={styles.skillBarTrack}><div className={styles.skillBarFill} style={{ width: '92%' }} /></div>
-      </div>
-      <div className={styles.marketSkillBar}>
-        <div className={styles.skillBarHeader}>
-          <span>Data Engineering (ETL + Streaming)</span>
-          <span>87th %ile</span>
-        </div>
-        <div className={styles.skillBarTrack}><div className={styles.skillBarFill} style={{ width: '84%' }} /></div>
-      </div>
-    </div>
-    <div className={styles.marketFooter}>
-      <span>Multivariate Salary Regression on Standardized Scraped Postings</span>
+    <div className={styles.previewFooterRow}>
+      <span>Exponential Retries · Idempotency · Redis BullMQ</span>
     </div>
   </div>
 );
@@ -181,7 +190,7 @@ export const Chapter04Projects: React.FC = () => {
         {/* Section Header */}
         <div className={styles.header}>
           <div className={styles.eyebrow}>
-            <span className={styles.chapterNumber}>PROJECTS / 04</span>
+            <span className={styles.chapterNumber}>PROJECTS / 03</span>
             <span className={styles.separator}>·</span>
             <span>SELECTED WORK</span>
           </div>
@@ -189,23 +198,43 @@ export const Chapter04Projects: React.FC = () => {
             Selected projects and working case studies.
           </RevealText>
           <p className={styles.subheadline}>
-            Five flagship projects built to solve genuine computational, industrial, and algorithmic challenges.
+            Research experiments, AI evaluation frameworks, and full-stack software systems built to address real technical problems.
           </p>
         </div>
 
-        {/* Project Cards Roster */}
-        <div className={styles.projectList}>
+        {/* Balanced 2-Column Project Cards Grid */}
+        <div className={styles.projectsGrid}>
           {projectsData.map((project, index) => {
-            const isEven = index % 2 === 1;
             const isMern = project.id === 'linkforge';
 
             return (
-              <RevealBlock key={project.id} delayMs={index * 60}>
-                <article
-                  className={`${styles.projectCard} ${isEven ? styles.cardReversed : ''}`}
-                >
-                  {/* Left Column: Purpose & Information */}
-                  <div className={styles.infoCol}>
+              <RevealBlock key={project.id} delayMs={(index % 2) * 70} className={styles.gridItem}>
+                <article className={styles.projectCard}>
+                  {/* Controlled 16:9 Visual Cover */}
+                  <div
+                    className={styles.mediaWrap}
+                    onClick={() => handleOpenCaseStudy(project)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleOpenCaseStudy(project);
+                      }
+                    }}
+                    aria-label={`Open full details for ${project.title}`}
+                    data-cursor="pointer"
+                  >
+                    {project.id === 'linkforge' && <LinkForgePreview />}
+                    {project.id === 'causallens' && <CausalLensPreview />}
+                    {project.id === 'aegisagent' && <AegisAgentPreview />}
+                    {project.id === 'automind-enterprise' && <AutoMindPreview />}
+                    {project.id === 'react-x' && <ReactXPreview />}
+                    {project.id === 'opsforge' && <OpsForgePreview />}
+                  </div>
+
+                  {/* Card Content Body */}
+                  <div className={styles.cardBody}>
                     <div className={styles.metaRow}>
                       <span className={styles.projectNum}>{project.number}</span>
                       <span className={styles.separator}>/</span>
@@ -214,14 +243,12 @@ export const Chapter04Projects: React.FC = () => {
                     </div>
 
                     <h3 className={styles.projectTitle}>
-                      {project.title} {isMern && <span className={styles.mernInline}>(MERN Stack)</span>}
+                      {project.title}
                     </h3>
-
-                    <p className={styles.projectHeadline}>{project.headline}</p>
 
                     <p className={styles.projectDescription}>{project.shortDescription}</p>
 
-                    {/* Tech Pills */}
+                    {/* Compact Technology Tags */}
                     <div className={styles.techPills}>
                       {project.technologies.slice(0, 5).map((tech) => (
                         <span key={tech} className={styles.techPill}>
@@ -235,16 +262,17 @@ export const Chapter04Projects: React.FC = () => {
                       )}
                     </div>
 
-                    {/* Actions */}
+                    {/* Actions Footer */}
                     <div className={styles.actionRow}>
                       <button
+                        type="button"
                         className={styles.viewCaseStudyBtn}
                         onClick={() => handleOpenCaseStudy(project)}
-                        aria-label={`View full case study for ${project.title}`}
+                        aria-label={`View full details for ${project.title}`}
                         data-cursor="pointer"
                       >
-                        <span>View Case Study</span>
-                        <ArrowUpRight size={15} />
+                        <span>View Details</span>
+                        <ArrowUpRight size={14} />
                       </button>
 
                       {project.liveUrl && (
@@ -256,7 +284,7 @@ export const Chapter04Projects: React.FC = () => {
                           data-cursor="pointer"
                           aria-label={`Open live deployment for ${project.title}`}
                         >
-                          <ExternalLink size={15} />
+                          <ExternalLink size={14} />
                           <span>Live Demo</span>
                         </a>
                       )}
@@ -270,35 +298,10 @@ export const Chapter04Projects: React.FC = () => {
                           data-cursor="pointer"
                           aria-label={`View GitHub repository for ${project.title}`}
                         >
-                          <GithubIcon size={15} />
-                          <span>Repository</span>
+                          <GithubIcon size={14} />
+                          <span>GitHub</span>
                         </a>
                       )}
-                    </div>
-                  </div>
-
-                  {/* Right Column: Distinct Product Visual Preview */}
-                  <div
-                    className={styles.previewCol}
-                    onClick={() => handleOpenCaseStudy(project)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') handleOpenCaseStudy(project);
-                    }}
-                    aria-label={`Open case study view for ${project.title}`}
-                    data-cursor="pointer"
-                  >
-                    <div className={styles.previewFrame}>
-                      {project.id === 'automind-enterprise' && <AutoMindPreview />}
-                      {project.id === 'react-x' && <ReactXPreview />}
-                      {project.id === 'opsforge' && <OpsForgePreview />}
-                      {project.id === 'linkforge' && <LinkForgePreview />}
-                      {project.id === 'workforce-analytics' && <WorkforcePreview />}
-                      
-                      <div className={styles.clickHint}>
-                        <span>Click to examine case study →</span>
-                      </div>
                     </div>
                   </div>
                 </article>

@@ -48,9 +48,9 @@ interface ExperienceContextType {
 const ExperienceContext = createContext<ExperienceContextType | null>(null);
 
 export const ExperienceProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
-  const [loadingProgress, setLoadingProgress] = useState<number>(0);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [loadingProgress, setLoadingProgress] = useState<number>(100);
 
   // Theme state: default to 'light', restore saved preference if exists
   const [theme, setThemeState] = useState<ThemeMode>(() => {

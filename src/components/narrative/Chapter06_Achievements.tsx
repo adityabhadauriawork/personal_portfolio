@@ -337,37 +337,22 @@ export const Chapter06Achievements: React.FC = () => {
           </div>
         </div>
 
-        {/* Dedicated LeetCode & Multi-Platform DSA Showcase Card (Directly Visible, Zero Flip) */}
+        {/* Compact Statistics-Oriented Competitive Programming Rigor Card (Directly Visible, Zero Flip) */}
         <div className={styles.dsaShowcaseWrapper}>
-          <div className={styles.dsaCard} role="region" aria-label="Algorithmic problem solving across coding platforms">
-            <div className={styles.dsaCardHeader}>
-              <div className={styles.dsaTag}>
-                <Code2 size={15} color="#963BFA" />
-                <span>Competitive Programming Rigor</span>
+          <div className={styles.dsaCard} role="region" aria-label="Competitive Programming Rigor">
+            <div className={styles.dsaStatColumn}>
+              <div className={styles.dsaMetricBlock}>
+                <span className={styles.dsaBigNumber}>400</span>
+                <span className={styles.dsaBigPlus}>+</span>
               </div>
+              <span className={styles.dsaStatSublabel}>DSA Problems Solved</span>
+
               <div className={styles.dsaPlatformsList}>
                 <span className={styles.platformPill}>LeetCode</span>
                 <span className={styles.platformPill}>HackerRank</span>
                 <span className={styles.platformPill}>Codeforces</span>
               </div>
-            </div>
 
-            <div className={styles.dsaMainContent}>
-              <div className={styles.dsaMetricBlock}>
-                <span className={styles.dsaBigNumber}>400</span>
-                <span className={styles.dsaBigPlus}>+</span>
-              </div>
-              <div className={styles.dsaTextContent}>
-                <h3 className={styles.dsaHeadline}>
-                  400+ DSA problems solved across LeetCode, HackerRank, Codeforces, and other coding platforms.
-                </h3>
-                <p className={styles.dsaDescription}>
-                  Disciplined algorithmic problem solving focusing on asymptotic efficiency, dynamic programming, graph traversal, trees, heap structures, and greedy paradigms. This total reflects cumulative problem-solving activity across multiple competitive coding platforms.
-                </p>
-              </div>
-            </div>
-
-            <div className={styles.dsaFooter}>
               <a
                 href={siteConfig.socials.leetcode}
                 target="_blank"
@@ -377,11 +362,21 @@ export const Chapter06Achievements: React.FC = () => {
                 aria-label="View Aditya's verified LeetCode profile in a new tab"
               >
                 <span>View LeetCode Profile</span>
-                <ArrowUpRight size={15} />
+                <ArrowUpRight size={14} />
               </a>
-              <span className={styles.dsaVerificationNote}>
-                Verified Profile · {siteConfig.socials.leetcode}
-              </span>
+            </div>
+
+            <div className={styles.dsaDetailsColumn}>
+              <div className={styles.dsaTag}>
+                <Code2 size={14} />
+                <span>Competitive Programming Rigor</span>
+              </div>
+              <h3 className={styles.dsaHeadline}>
+                400+ DSA problems solved across LeetCode, HackerRank, Codeforces, and other coding platforms.
+              </h3>
+              <p className={styles.dsaDescription}>
+                Disciplined algorithmic problem solving focusing on asymptotic efficiency, dynamic programming, graph traversal, trees, heap structures, and greedy paradigms. This total reflects cumulative problem-solving activity across multiple competitive coding platforms.
+              </p>
             </div>
           </div>
         </div>

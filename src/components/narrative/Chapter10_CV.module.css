@@ -214,20 +214,25 @@
   gap: 0.65rem;
   padding: 0.85rem 1.8rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #552080 0%, #8E65E2 100%);
+  background: var(--btn-primary-bg);
   color: #FFFFFF;
   font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: 0 10px 25px rgba(85, 32, 128, 0.25);
-  transition: all 0.25s ease;
+  box-shadow: var(--btn-primary-shadow);
+  transition: transform 0.22s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .primaryRequestBtn:hover {
+  background: var(--btn-primary-hover-bg);
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(85, 32, 128, 0.35);
+  box-shadow: var(--btn-primary-hover-glow);
+}
+
+.primaryRequestBtn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .fallbackLink {

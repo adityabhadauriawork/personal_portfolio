@@ -1,7 +1,6 @@
 import { useEffect, useCallback } from 'react';
 import { useExperience } from '../context/ExperienceContext';
 import { audioConfig } from '../data/audioConfig';
-import { windState } from '../components/hero/wind';
 
 /**
  * Module-level singleton state so that multiple callers of `useAmbientAudio()`
@@ -14,8 +13,6 @@ interface AudioEngineSingleton {
   trackSource: MediaElementAudioSourceNode | null;
   trackGain: GainNode | null;
   masterGain: GainNode | null;
-  windGain: GainNode | null;
-  rafId: number | null;
   pauseTimerId: number | null;
   isSoundActiveCurrent: boolean;
 }
@@ -26,8 +23,6 @@ const engine: AudioEngineSingleton = {
   trackSource: null,
   trackGain: null,
   masterGain: null,
-  windGain: null,
-  rafId: null,
   pauseTimerId: null,
   isSoundActiveCurrent: false,
 };
@@ -85,50 +80,6 @@ function ensureAudioEngine(): void {
 
     trackSource.connect(trackGain);
     trackGain.connect(masterGain);
-
-    // Subtle procedural live wind accompaniment reacting to 3D scene gusts
-    const bufferSize = ctx.sampleRate * 2;
-    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const output = noiseBuffer.getChannelData(0);
-    let b0 = 0,
-      b1 = 0,
-      b2 = 0;
-    for (let i = 0; i < bufferSize; i++) {
-      const white = Math.random() * 2 - 1;
-      b0 = 0.99765 * b0 + white * 0.099046;
-      b1 = 0.963 * b1 + white * 0.2965164;
-      b2 = 0.57 * b2 + white * 1.0526913;
-      output[i] = (b0 + b1 + b2 + white * 0.1848) * 0.04;
-    }
-
-    const whiteNoise = ctx.createBufferSource();
-    whiteNoise.buffer = noiseBuffer;
-    whiteNoise.loop = true;
-
-    const windFilter = ctx.createBiquadFilter();
-    windFilter.type = 'lowpass';
-    windFilter.frequency.setValueAtTime(320, ctx.currentTime);
-    windFilter.Q.setValueAtTime(2.0, ctx.currentTime);
-
-    const windGain = ctx.createGain();
-    windGain.gain.setValueAtTime(0.025, ctx.currentTime);
-    engine.windGain = windGain;
-
-    whiteNoise.connect(windFilter);
-    windFilter.connect(windGain);
-    windGain.connect(masterGain);
-
-    whiteNoise.start();
-
-    const updateWindModulation = () => {
-      if (engine.windGain && engine.ctx && engine.isSoundActiveCurrent && !document.hidden) {
-        const gust = windState ? windState.gust : 0;
-        const targetWindLevel = 0.02 + gust * 0.05;
-        engine.windGain.gain.setTargetAtTime(targetWindLevel, engine.ctx.currentTime, 0.25);
-      }
-      engine.rafId = requestAnimationFrame(updateWindModulation);
-    };
-    engine.rafId = requestAnimationFrame(updateWindModulation);
   } catch (err) {
     console.warn('Web Audio initialization error:', err);
   }

@@ -1,60 +1,33 @@
 import React from 'react';
-import { GraduationCap, MapPin, Calendar, Sparkles } from 'lucide-react';
+import { GraduationCap, MapPin, Calendar, Cpu, BookOpen, Code2 } from 'lucide-react';
 import { educationData } from '../../data/education';
 import { RevealText } from '../effects/RevealText';
 import { RevealBlock } from '../effects/RevealBlock';
 import styles from './Chapter06_Education.module.css';
 
-/** Tasteful Stylized Geometric Academic Avatar with idle breathing and soft halo */
-const AcademicAvatar: React.FC<{ variant: 'college' | 'highschool' | 'secondary' }> = ({ variant }) => {
-  return (
-    <div className={`${styles.avatarCanvas} ${styles[variant]}`}>
-      <div className={styles.avatarGlowRing} />
-      <svg className={styles.avatarSvg} viewBox="0 0 100 100" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id={`avatarGrad-${variant}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#C084FC" />
-            <stop offset="60%" stopColor="#963BFA" />
-            <stop offset="100%" stopColor="#581C87" />
-          </linearGradient>
-        </defs>
+interface FoundationGroup {
+  title: string;
+  icon: React.ReactNode;
+  topics: string[];
+}
 
-        {/* Outer stylized portrait frame */}
-        <circle cx="50" cy="50" r="44" stroke="rgba(169, 138, 232, 0.4)" strokeWidth="1.5" strokeDasharray="3 3" />
-        
-        {/* Silhouette geometric body & shoulders */}
-        <path
-          d="M 22 84 C 24 64, 40 60, 50 60 C 60 60, 76 64, 78 84 Z"
-          fill={`url(#avatarGrad-${variant})`}
-          opacity="0.85"
-        />
-
-        {/* Head and features */}
-        <circle cx="50" cy="40" r="16" fill="#FFFFFF" />
-        <circle cx="50" cy="40" r="15" fill="#FAF5FF" stroke="rgba(169, 138, 232, 0.5)" strokeWidth="1" />
-
-        {/* Stylized academic cap or crest accent */}
-        {variant === 'college' && (
-          <path
-            d="M 34 32 L 50 24 L 66 32 L 50 38 Z"
-            fill="#552080"
-          />
-        )}
-        {variant === 'highschool' && (
-          <polygon
-            points="50,22 54,30 62,30 56,35 58,43 50,38 42,43 44,35 38,30 46,30"
-            fill="#A855F7"
-            transform="scale(0.55) translate(40, 20)"
-          />
-        )}
-        {variant === 'secondary' && (
-          <circle cx="50" cy="27" r="4" fill="#9333EA" />
-        )}
-      </svg>
-      <span className={styles.avatarLabel}>Verified Student ID</span>
-    </div>
-  );
-};
+const FOUNDATION_GROUPS: FoundationGroup[] = [
+  {
+    title: 'Core Computer Science',
+    icon: <Cpu size={15} />,
+    topics: ['Data Structures', 'Algorithms', 'Operating Systems', 'Distributed Systems'],
+  },
+  {
+    title: 'AI & Mathematical Foundations',
+    icon: <BookOpen size={15} />,
+    topics: ['Machine Learning', 'AI/ML Architectures', 'Advanced Mathematics', 'Analytical Sciences'],
+  },
+  {
+    title: 'Engineering & Problem Solving',
+    icon: <Code2 size={15} />,
+    topics: ['Competitive Programming', 'National Hackathons', 'Programming Logic', 'Collaborative Engineering'],
+  },
+];
 
 export const Chapter06Education: React.FC = () => {
   return (
@@ -71,71 +44,80 @@ export const Chapter06Education: React.FC = () => {
             Academic history and computational foundations.
           </RevealText>
           <p className={styles.subheadline}>
-            A dedicated academic progression through collegiate Computer Science and foundational school sciences.
+            A structured progression through collegiate Computer Science and foundational school sciences.
           </p>
         </div>
 
-        {/* Academic ID-Card Cards Grid */}
-        <div className={styles.idCardsGrid}>
+        {/* Part 1: Compact Academic History Timeline / Cards */}
+        <div className={styles.subsectionLabel}>ACADEMIC HISTORY</div>
+        <div className={styles.educationGrid}>
           {educationData.map((edu, idx) => (
-            <RevealBlock key={edu.id} delayMs={idx * 120} className={styles.idCardBlock}>
-              <div className={styles.academicIdCard}>
-                {/* ID Card Header Bar */}
-                <div className={styles.cardTopBar}>
-                  <div className={styles.institutionCrest}>
-                    <GraduationCap size={16} />
+            <RevealBlock key={edu.id} delayMs={idx * 70} className={styles.gridItem}>
+              <article className={`${styles.eduCard} ${idx === 0 ? styles.primaryEduCard : ''}`}>
+                <div className={styles.cardTop}>
+                  <span className={styles.badgePill}>
+                    <GraduationCap size={13} aria-hidden="true" />
                     <span>{edu.badge}</span>
-                  </div>
-                  <div className={styles.dateStamp}>
-                    <Calendar size={13} />
+                  </span>
+                  <span className={styles.datePill}>
+                    <Calendar size={12} aria-hidden="true" />
                     <span>{edu.dates}</span>
-                  </div>
+                  </span>
                 </div>
 
-                {/* ID Card Main Body */}
-                <div className={styles.cardMain}>
-                  {/* Avatar / Portrait Panel */}
-                  <AcademicAvatar variant={edu.avatarVariant} />
+                <h3 className={styles.institutionName}>{edu.institution}</h3>
 
-                  {/* Academic Record Details */}
-                  <div className={styles.cardDetails}>
-                    <h3 className={styles.institutionName}>{edu.institution}</h3>
-                    <div className={styles.qualificationTitle}>
-                      {edu.qualification}
-                      {edu.degree && <span className={styles.degreeSpan}> · {edu.degree}</span>}
-                    </div>
-
-                    <div className={styles.locationRow}>
-                      <MapPin size={13} />
-                      <span>{edu.location}</span>
-                    </div>
-
-                    <p className={styles.shortDescription}>{edu.shortDescription}</p>
-
-                    {/* Milestone Highlights */}
-                    <div className={styles.highlightsList}>
-                      {edu.highlights.map((h, i) => (
-                        <div key={i} className={styles.highlightRow}>
-                          <Sparkles size={12} className={styles.sparkleIcon} />
-                          <span>{h}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                <div className={styles.qualificationRow}>
+                  <span className={styles.qualification}>{edu.qualification}</span>
+                  {edu.degree && <span className={styles.degreeSpan}>· {edu.degree}</span>}
                 </div>
 
-                {/* ID Card Security Foil Footer (Rendered only when entry has institutional footer metadata) */}
+                <div className={styles.locationRow}>
+                  <MapPin size={12} aria-hidden="true" />
+                  <span>{edu.location}</span>
+                </div>
+
+                <p className={styles.shortDescription}>{edu.shortDescription}</p>
+
+                <ul className={styles.highlightsList}>
+                  {edu.highlights.map((h, i) => (
+                    <li key={i} className={styles.highlightItem}>
+                      <span className={styles.highlightDot} aria-hidden="true" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+
                 {edu.footerMeta && (
-                  <div className={styles.securityFooter}>
-                    <span className={styles.barcodePattern} aria-hidden="true" />
-                    <span className={styles.verifiedIdText}>
-                      {edu.footerMeta}
-                    </span>
-                  </div>
+                  <div className={styles.footerMeta}>{edu.footerMeta}</div>
                 )}
-              </div>
+              </article>
             </RevealBlock>
           ))}
+        </div>
+
+        {/* Part 2: Computational Foundations Grouped Categories */}
+        <div className={styles.foundationsBlock}>
+          <div className={styles.subsectionLabel}>COMPUTATIONAL FOUNDATIONS</div>
+          <div className={styles.foundationsGrid}>
+            {FOUNDATION_GROUPS.map((group) => (
+              <div key={group.title} className={styles.foundationCard}>
+                <div className={styles.foundationHeader}>
+                  <span className={styles.foundationIcon} aria-hidden="true">
+                    {group.icon}
+                  </span>
+                  <h3 className={styles.foundationTitle}>{group.title}</h3>
+                </div>
+                <div className={styles.topicTags}>
+                  {group.topics.map((topic) => (
+                    <span key={topic} className={styles.topicTag}>
+                      {topic}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

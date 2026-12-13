@@ -5,17 +5,8 @@ import { SoundToggle } from './SoundToggle';
 import { SettingsPopover } from './SettingsPopover';
 import styles from './Navigation.module.css';
 
-interface NavigationProps {
-  currentRoute?: '/' | '/about';
-  onNavigate?: (route: '/' | '/about', hash?: string) => void;
-}
-
-export const Navigation: React.FC<NavigationProps> = ({
-  currentRoute = '/',
-  onNavigate,
-}) => {
+export const Navigation: React.FC = () => {
   const {
-    isLoaded,
     theme,
     toggleTheme,
     isSettingsOpen,
@@ -28,7 +19,6 @@ export const Navigation: React.FC<NavigationProps> = ({
 
   const desktopNavLinks = [
     { label: 'About', href: '#about' },
-    { label: 'Approach', href: '#approach' },
     { label: 'Projects', href: '#projects' },
     { label: 'Experience', href: '#experience' },
     { label: 'Achievements', href: '#achievements' },
@@ -37,7 +27,6 @@ export const Navigation: React.FC<NavigationProps> = ({
 
   const allNavLinks = [
     { label: 'About', href: '#about' },
-    { label: 'Approach', href: '#approach' },
     { label: 'Projects', href: '#projects' },
     { label: 'Experience', href: '#experience' },
     { label: 'Achievements', href: '#achievements' },
@@ -51,7 +40,6 @@ export const Navigation: React.FC<NavigationProps> = ({
 
   const resolveTarget = (href: string) => {
     if (href === '#work') return '#projects';
-    if (href === '#philosophy') return '#approach';
     if (href === '#certifications') return '#certificates';
     return href;
   };
@@ -60,30 +48,16 @@ export const Navigation: React.FC<NavigationProps> = ({
     e.preventDefault();
     setMobileMenuOpen(false);
     const resolvedHref = resolveTarget(item.href);
-
-    if (currentRoute === '/') {
-      if (onNavigate) {
-        onNavigate('/about', resolvedHref);
-      }
-    } else {
-      const targetEl = document.querySelector(resolvedHref);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth' });
-      }
+    const targetEl = document.querySelector(resolvedHref);
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   const handleLogoClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (currentRoute === '/about') {
-      if (onNavigate) {
-        onNavigate('/', '');
-      } else {
-        window.location.assign('/');
-      }
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const isDarkMode = theme === 'dark';
@@ -91,19 +65,13 @@ export const Navigation: React.FC<NavigationProps> = ({
   return (
     <>
       <header
-        className={`${styles.navWrapper} ${isDarkMode ? styles.modeDark : styles.modeLight} ${
-          currentRoute === '/about' ? styles.onInnerPage : ''
-        }`}
-        style={{
-          opacity: isLoaded ? 1 : 0,
-          transform: isLoaded ? 'translateY(0)' : 'translateY(-20px)',
-        }}
+        className={`${styles.navWrapper} ${isDarkMode ? styles.modeDark : styles.modeLight} ${styles.onInnerPage}`}
       >
         <div className={styles.navContainer}>
-          {/* Brand Logo & Back to 3D World button */}
+          {/* Brand Logo */}
           <div className={styles.brandGroup}>
             <a
-              href="#"
+              href="#hero"
               className={styles.brandLogo}
               onClick={handleLogoClick}
               aria-label="Aditya Pratap Singh Bhadauria Homepage"
@@ -114,17 +82,6 @@ export const Navigation: React.FC<NavigationProps> = ({
                 <span className={styles.logoDot} />
               </span>
             </a>
-
-            {currentRoute === '/about' && (
-              <button
-                className={styles.backToWorldButton}
-                onClick={() => (onNavigate ? onNavigate('/', '') : window.location.assign('/'))}
-                data-cursor="pointer"
-                aria-label="Return to 3D World and Opening Experience"
-              >
-                <span>← 3D World</span>
-              </button>
-            )}
           </div>
 
           {/* Desktop Nav Links (Minimal, focused: ABOUT · WORK · CONTACT) */}

@@ -62,6 +62,16 @@
   --glass-shadow: 0 10px 30px -10px rgba(85, 32, 128, 0.08), 0 20px 40px -15px rgba(150, 59, 250, 0.06);
   --glass-shadow-lg: 0 25px 60px -15px rgba(85, 32, 128, 0.14), 0 0 40px rgba(150, 59, 250, 0.08);
 
+  /* Shared Colourful Button Interaction Tokens (Light Mode) */
+  --btn-primary-bg: linear-gradient(135deg, #552080 0%, #8E65E2 100%);
+  --btn-primary-shadow: 0 8px 22px rgba(85, 32, 128, 0.22);
+  --btn-primary-hover-bg: linear-gradient(135deg, #6D28D9 0%, #A855F7 52%, #DB2777 100%);
+  --btn-primary-hover-glow: 0 12px 28px rgba(147, 51, 234, 0.36), 0 0 18px rgba(219, 39, 119, 0.22);
+  --btn-secondary-hover-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.12) 0%, rgba(219, 39, 119, 0.1) 100%);
+  --btn-secondary-hover-border: #9333EA;
+  --btn-secondary-hover-text: #4C1D95;
+  --btn-secondary-hover-glow: 0 8px 22px rgba(147, 51, 234, 0.16);
+
   /* Typography Families */
   --font-editorial: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
@@ -142,6 +152,16 @@
   --shadow-elevated: 0 22px 55px rgba(0, 0, 0, 0.65);
   --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45), 0 20px 40px -15px rgba(150, 59, 250, 0.14);
   --glass-shadow-lg: 0 25px 60px -15px rgba(0, 0, 0, 0.65), 0 0 40px rgba(179, 104, 255, 0.12);
+
+  /* Shared Colourful Button Interaction Tokens (Dark Mode) */
+  --btn-primary-bg: linear-gradient(135deg, #6B21A8 0%, #9333EA 100%);
+  --btn-primary-shadow: 0 8px 24px rgba(147, 51, 234, 0.3);
+  --btn-primary-hover-bg: linear-gradient(135deg, #7E22CE 0%, #C026D3 55%, #EC4899 100%);
+  --btn-primary-hover-glow: 0 12px 30px rgba(192, 38, 211, 0.42), 0 0 20px rgba(236, 72, 153, 0.25);
+  --btn-secondary-hover-bg: linear-gradient(135deg, rgba(168, 85, 247, 0.24) 0%, rgba(236, 72, 153, 0.18) 100%);
+  --btn-secondary-hover-border: #E879F9;
+  --btn-secondary-hover-text: #FFFFFF;
+  --btn-secondary-hover-glow: 0 8px 24px rgba(192, 38, 211, 0.28);
 }
 
 /* CSS Reset & Box Sizing */

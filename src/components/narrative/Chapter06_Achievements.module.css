@@ -482,9 +482,9 @@
   }
 }
 
-/* Dedicated LeetCode & Multi-Platform DSA Showcase Card (Directly Visible, Zero Flip) */
+/* Compact Statistics-Oriented Competitive Programming Rigor Card */
 .dsaShowcaseWrapper {
-  margin-top: 4.5rem;
+  margin-top: 3.5rem;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -494,144 +494,150 @@
 
 .dsaCard {
   width: 100%;
-  max-width: 880px;
+  max-width: 960px;
   background: var(--surface-card);
-  border: 1.5px solid var(--border-card);
-  border-radius: 24px;
-  padding: clamp(2rem, 4vw, 3rem);
+  border: 1px solid var(--border-card);
+  border-radius: 22px;
+  padding: clamp(1.6rem, 3vw, 2.25rem);
   box-shadow: var(--shadow-soft);
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.dsaStatColumn {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.dsaCardHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.dsaTag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-purple-deep);
-  background: var(--surface-pill);
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-card);
-}
-
-.dsaPlatformsList {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.platformPill {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--color-purple-electric);
-  background: var(--surface-subtle);
-  border: 1px solid var(--border-subtle);
-  padding: 0.2rem 0.6rem;
-  border-radius: 6px;
-}
-
-.dsaMainContent {
-  display: flex;
-  align-items: center;
-  gap: 2.5rem;
-  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-right: 1.75rem;
+  border-right: 1px solid var(--border-subtle);
 }
 
 .dsaMetricBlock {
   display: flex;
   align-items: baseline;
-  gap: 0.2rem;
-  flex-shrink: 0;
+  gap: 0.12rem;
 }
 
 .dsaBigNumber {
   font-family: var(--font-editorial, 'Instrument Serif', Georgia, serif);
-  font-size: clamp(3.5rem, 6vw, 5.2rem);
+  font-size: clamp(2.85rem, 4.2vw, 3.6rem);
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 0.95;
   color: var(--text-plum-dark);
 }
 
 .dsaBigPlus {
   font-family: var(--font-editorial, 'Instrument Serif', Georgia, serif);
-  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
   color: var(--color-purple-electric);
 }
 
-.dsaTextContent {
-  flex: 1;
-  min-width: 280px;
+.dsaStatSublabel {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-plum-muted);
+}
+
+.dsaPlatformsList {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.platformPill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--color-purple-deep);
+  background: var(--surface-pill);
+  border: 1px solid var(--border-subtle);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.dsaDetailsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.dsaTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-purple-deep);
+  background: var(--surface-pill);
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
 }
 
 .dsaHeadline {
   font-family: var(--font-sans);
-  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-size: clamp(1.06rem, 1.4vw, 1.22rem);
   font-weight: 700;
   color: var(--text-plum-dark);
-  line-height: 1.35;
-  margin-bottom: 0.6rem;
+  line-height: 1.4;
 }
 
 .dsaDescription {
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   color: var(--text-plum-muted);
-  line-height: 1.6;
-}
-
-.dsaFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid rgba(169, 138, 232, 0.2);
-  padding-top: 1.2rem;
-  flex-wrap: wrap;
-  gap: 1rem;
+  line-height: 1.62;
 }
 
 .dsaProfileLink {
+  margin-top: 0.35rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #FFFFFF;
-  background: linear-gradient(135deg, #552080 0%, #8E65E2 100%);
-  padding: 0.65rem 1.3rem;
+  background: var(--btn-primary-bg);
+  padding: 0.58rem 1.1rem;
   border-radius: 999px;
   text-decoration: none;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(150, 59, 250, 0.25);
+  transition: transform 0.22s ease, background 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: var(--btn-primary-shadow);
 }
 
 .dsaProfileLink:hover {
+  background: var(--btn-primary-hover-bg);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(150, 59, 250, 0.35);
+  box-shadow: var(--btn-primary-hover-glow);
 }
 
-.dsaVerificationNote {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-plum-muted);
+.dsaProfileLink:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (max-width: 780px) {
+  .dsaCard {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .dsaStatColumn {
+    padding-right: 0;
+    padding-bottom: 1.25rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
 }

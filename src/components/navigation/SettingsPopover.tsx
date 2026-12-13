@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { X, Sliders, Volume2, Sparkles, Eye, Sun, Moon } from 'lucide-react';
-import { useExperience, type VisualQuality, type ThemeMode } from '../../context/ExperienceContext';
+import { X, Sliders, Volume2, Eye, Sun, Moon } from 'lucide-react';
+import { useExperience, type ThemeMode } from '../../context/ExperienceContext';
 import styles from './SettingsPopover.module.css';
 
 interface SettingsPopoverProps {
@@ -14,9 +14,6 @@ export const SettingsPopover: React.FC<SettingsPopoverProps> = ({ isOpen, onClos
     setTheme,
     isSoundActive,
     toggleSound,
-    visualQuality,
-    setVisualQuality,
-    effectiveQuality,
     reducedMotion,
     setReducedMotion,
   } = useExperience();
@@ -124,44 +121,13 @@ export const SettingsPopover: React.FC<SettingsPopoverProps> = ({ isOpen, onClos
           </button>
         </div>
 
-        {/* Visual Quality Options */}
-        <div className={styles.settingSection}>
-          <div className={styles.settingLabel}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Sparkles size={14} color="var(--color-purple-deep)" /> Visual Quality
-            </span>
-            <span className={styles.settingValue}>
-              {visualQuality === 'auto' ? `Auto (${effectiveQuality})` : visualQuality}
-            </span>
-          </div>
-          <div className={styles.segmentedGroup}>
-            {(['auto', 'high', 'reduced'] as VisualQuality[]).map((q) => (
-              <button
-                key={q}
-                className={`${styles.segmentedOption} ${visualQuality === q ? styles.active : ''}`}
-                onClick={() => setVisualQuality(q)}
-                data-cursor="pointer"
-              >
-                {q.charAt(0).toUpperCase() + q.slice(1)}
-              </button>
-            ))}
-          </div>
-          <span className={styles.caption}>
-            {visualQuality === 'auto'
-              ? 'Dynamically balances particle density & device pixel ratio.'
-              : visualQuality === 'high'
-              ? '14,000 luminous particles with full reflections & bloom.'
-              : '4,500 particles with optimized power consumption.'}
-          </span>
-        </div>
-
         {/* Reduced Motion Option */}
         <div className={styles.switchRow}>
           <div className={styles.switchInfo}>
             <span className={styles.switchTitle} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <Eye size={15} color="var(--color-purple-deep)" /> Reduced Motion
             </span>
-            <span className={styles.switchSubtitle}>Dampens camera parallax & particle velocity</span>
+            <span className={styles.switchSubtitle}>Reduces animations & cursor fluid intensity</span>
           </div>
           <button
             className={`${styles.switchButton} ${reducedMotion ? styles.active : ''}`}

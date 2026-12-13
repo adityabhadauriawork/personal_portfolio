@@ -126,19 +126,20 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #552080 0%, #8E65E2 100%);
+  background: var(--btn-primary-bg);
   color: #FFFFFF;
   padding: 0.65rem 1.3rem;
   border-radius: 999px;
   font-size: 0.86rem;
   font-weight: 600;
-  box-shadow: 0 6px 18px rgba(150, 59, 250, 0.3);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--btn-primary-shadow);
+  transition: transform 0.22s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .liveBtn:hover {
+  background: var(--btn-primary-hover-bg);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(150, 59, 250, 0.45);
+  box-shadow: var(--btn-primary-hover-glow);
 }
 
 .githubBtn {
@@ -152,12 +153,14 @@
   border-radius: 999px;
   font-size: 0.86rem;
   font-weight: 600;
-  transition: all 0.2s ease;
+  transition: all 0.22s ease;
 }
 
 .githubBtn:hover {
-  background: var(--surface-card-elevated);
-  border-color: var(--border-strong);
+  background: var(--btn-secondary-hover-bg);
+  border-color: var(--btn-secondary-hover-border);
+  color: var(--btn-secondary-hover-text);
+  box-shadow: var(--btn-secondary-hover-glow);
   transform: translateY(-2px);
 }
 
@@ -307,15 +310,18 @@
 }
 
 .footerCloseBtn {
-  background: linear-gradient(135deg, #552080 0%, #8E65E2 100%);
+  background: var(--btn-primary-bg);
   color: #FFFFFF;
   padding: 0.55rem 1.2rem;
-  border-radius: 8px;
+  border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 600;
-  transition: opacity 0.2s ease;
+  box-shadow: var(--btn-primary-shadow);
+  transition: transform 0.22s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .footerCloseBtn:hover {
-  opacity: 0.88;
+  background: var(--btn-primary-hover-bg);
+  transform: translateY(-1px);
+  box-shadow: var(--btn-primary-hover-glow);
 }
